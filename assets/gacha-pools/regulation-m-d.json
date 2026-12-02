@@ -1,0 +1,10 @@
+{
+  "regulation": "M-D",
+  "label": "レギュレーションM-D",
+  "entries": [
+    { "apiName": "latias-mega", "weight": 1 },
+    { "apiName": "latios-mega", "weight": 1 },
+    { "apiName": "heatran-mega", "weight": 1 },
+    { "apiName": "tatsugiri-stretchy-mega", "weight": 1 }
+  ]
+}
