@@ -22,6 +22,7 @@ const RESULT_SPRITE_TIMEOUT_MS = 12000;
 const FLASH_EFFECT_WHITE_RADIUS = 50;
 const FLASH_EFFECT_MARGIN = 120;
 
+const NEW_POOL_URL = "./assets/gacha-pools/regulation-m-d.json";
 const DATA_SOURCES = {
   sprites: "./assets/sprites/mega-sprites.json",
   pools: {
@@ -29,8 +30,9 @@ const DATA_SOURCES = {
       "./assets/gacha-pools/regulation-m-a.json",
       "./assets/gacha-pools/regulation-m-b.json",
       "./assets/gacha-pools/regulation-m-c.json",
+      NEW_POOL_URL,
     ],
-    new: ["./assets/gacha-pools/regulation-m-c.json"],
+    new: [NEW_POOL_URL],
   },
 };
 
@@ -40,7 +42,7 @@ const DRAW_MODES = {
     chip: "全部",
   },
   new: {
-    chip: "新規追加(M-C)",
+    chip: "新規追加(M-D)",
   },
 };
 
@@ -195,12 +197,12 @@ async function loadGachaPools() {
     throw new Error(`No drawable Pokemon in the ${emptyMode} gacha pool.`);
   }
 
-  const allCount = getPoolForMode("all").length;
-  const newCount = getPoolForMode("new").length;
+  const allSummary = `${DRAW_MODES.all.chip} ${getPoolForMode("all").length}種類`;
+  const newSummary = `${DRAW_MODES.new.chip} ${getPoolForMode("new").length}種類`;
 
   resultName.textContent = "準備OK";
-  resultText.textContent = `全部 ${allCount}種類 / 新規追加(M-C) ${newCount}種類から抽選できます。`;
-  renderChips([`全部 ${allCount}種類`, `新規追加(M-C) ${newCount}種類`, "weight編集対応"]);
+  resultText.textContent = `${allSummary} / ${newSummary}から抽選できます。`;
+  renderChips([allSummary, newSummary, "weight編集対応"]);
 }
 
 function getResultFromUrl() {
